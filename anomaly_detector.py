@@ -7,7 +7,7 @@ def load_model():
 	except FileNotFoundError:
 		raise Exception("Model file missing!")
 def preprocess(log_df):
-	log_df['error_rate'] = log_df['errors'] / (log_df['requests'])
+	log_df['error_rate'] = log_df['errors'] / (log_df['requests'] + 1)
 	return log_df[['cpu', 'memory', 'error_rate']]
 def predict_anomaly(log_df):
 	model = load_model()
